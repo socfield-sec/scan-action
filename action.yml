@@ -1,0 +1,42 @@
+name: 'SocField Security Gate'
+author: 'SocField Security'
+description: 'CI/CD secret leak & webshell gate + workspace security posture check powered by SocField.'
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  api-key:
+    required: false
+    description: 'SocField workspace API key (sf_live_...) for live posture & domain verification'
+  domain:
+    required: false
+    description: 'Target hostname to verify in your SocField workspace (e.g. shop.example)'
+  base-url:
+    required: false
+    default: 'https://socfield.com'
+    description: 'SocField hub to query (https only)'
+  scan-secrets:
+    required: false
+    default: 'true'
+    description: 'Scan repository files for leaked keys, tokens, and PHP/Node webshell signatures'
+  fail-on:
+    required: false
+    default: 'critical'
+    description: 'Minimum severity to fail the CI/CD job: critical | high | none'
+  timeout-ms:
+    required: false
+    default: '10000'
+    description: 'Timeout of each SocField API request, in milliseconds'
+
+outputs:
+  status:
+    description: 'Result of the local security gate: passed | failed'
+  findings-count:
+    description: 'Total number of local findings'
+  posture-summary:
+    description: 'Workspace / domain status summary when api-key is supplied, otherwise empty'
+
+runs:
+  using: 'node20'
+  main: 'index.js'
